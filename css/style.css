@@ -1,0 +1,1584 @@
+/* Базові налаштування (Скидання стилів) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Змінні кольорів для зручності */
+:root {
+    --primary-color: #D6A455; /* Золотий/гірчичний колір з макету */
+    --text-white: #FFFFFF;
+    --text-gray: #B3B3B3;
+    --bg-dark: #080808;
+    --bg-option: #151515;
+    --line-light: rgba(255, 255, 255, 0.1);
+    --font-main: 'Montserrat', sans-serif;
+    --page-padding: 80px; /* Бокові відступи контейнера */
+    --gap-cards: 40px;    /* Проміжок між картками в рядах */
+    --field-bg: rgba(255, 255, 255, 0.04);
+    --field-border: rgba(255, 255, 255, 0.12);
+    --error-color: #E5484D;
+
+    /* ЛР6: дизайн-система — кольори станів, відступи з кроком 8px, радіуси, тіні, час анімацій */
+    --primary-hover: #C09146; /* Темніший золотий для наведення */
+    --text-dark: #000000;     /* Текст на золотій кнопці */
+    --bg-card-hover: #1C1C1C; /* Фон картки при наведенні */
+
+    --sp-1: 8px;
+    --sp-2: 16px;
+    --sp-3: 24px;
+    --sp-4: 32px;
+    --sp-5: 40px;
+    --sp-6: 48px;
+
+    --radius: 0;        /* Сайт навмисно з гострими кутами, як у макеті */
+    --r-pill: 999px;    /* Лише для маленької плашки "найпопулярніший" */
+
+    --shadow: 0 24px 48px rgba(0, 0, 0, 0.6);       /* Глибока тінь, помітна на темному фоні */
+    --ring: 0 0 0 3px rgba(214, 164, 85, 0.35);      /* Світіння фокуса */
+
+    --dur-fast: 0.15s;
+    --dur: 0.25s;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px; /* Щоб фіксована шапка не перекривала секцію при переході за якорем */
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    line-height: 1.5;
+}
+
+/* Контейнер для обмеження ширини контенту */
+.container {
+    max-width: 1440px; /* Твоя десктопна ширина */
+    margin: 0 auto;
+    padding: 0 var(--page-padding); /* Відступи по боках як у макеті */
+}
+
+/* --- HEADER (Шапка сайту) --- */
+.header {
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 20px 0;
+    position: fixed; /* Робимо шапку фіксованою при скролі */
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--line-light);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+.nav-link {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: color var(--dur-fast) ease-out;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link:focus-visible,
+.logo:focus-visible,
+.social-links a:focus-visible,
+a.contact-value:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+/* --- КНОПКИ (компонент .btn за БЕМ) --- */
+/* Базовий клас: форма, розмір, шрифт і поведінка. Модифікатори змінюють лише кольори/розмір */
+.btn {
+    display: inline-block;
+    padding: var(--sp-2) 36px;
+    border: 1px solid transparent; /* Рамка є завжди — варіанти однакові за розміром */
+    border-radius: var(--radius);
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.5;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+        background-color var(--dur) ease,
+        color var(--dur) ease,
+        border-color var(--dur) ease,
+        box-shadow var(--dur) ease,
+        transform var(--dur-fast) ease;
+}
+
+/* Стани — описані один раз для всіх варіантів */
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Модифікатор: основна дія (золота) */
+.btn--primary {
+    background-color: var(--primary-color);
+    color: var(--text-dark);
+}
+
+.btn--primary:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Модифікатор: другорядна дія (контур) */
+.btn--outline {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-white);
+    border-color: var(--text-white);
+}
+
+.btn--outline:hover {
+    background-color: var(--text-white);
+    color: var(--text-dark);
+}
+
+/* Модифікатор: маленька кнопка для шапки */
+.btn--small {
+    padding: 12px var(--sp-3);
+    font-size: 13px;
+    text-transform: none; /* У шапці текст кнопки звичайний */
+}
+
+/* Модифікатор: на всю ширину батька */
+.btn--block {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+/* --- HERO SECTION (Головний екран) --- */
+.hero {
+    min-height: max(100vh, 800px); /* Займає весь екран по висоті */
+    position: relative;   /* Точка відліку для відео та затемнення */
+    isolation: isolate;   /* Власний контекст накладання: від'ємні z-index не підуть під body */
+    overflow: hidden;
+    background-color: var(--bg-dark); /* Видно, поки не завантажився постер */
+    display: flex;
+    padding-top: 80px; /* Відступ, щоб шапка не перекривала текст */
+}
+
+/* Шар 1 — фонове відео на всю секцію */
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;          /* Аналог background-size: cover для відео */
+    object-position: 65% center; /* Детейлер у кадрі праворуч — на вузькому екрані лишається видимим */
+    z-index: -2;
+}
+
+/* Шар 2 — затемнення: зліва (де текст) темніше, знизу — під статистикою */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to right, rgba(8, 8, 8, 0.75) 0%, rgba(8, 8, 8, 0.35) 50%, rgba(8, 8, 8, 0) 100%),
+        linear-gradient(to bottom, rgba(8, 8, 8, 0) 65%, rgba(8, 8, 8, 0.8) 100%);
+}
+
+/* Для тих, хто вимкнув анімації в системі: замість відео — нерухомий постер */
+@media (prefers-reduced-motion: reduce) {
+    .hero-video {
+        display: none;
+    }
+
+    .hero {
+        background: url('../img/hero-video-poster.webp') 65% center / cover no-repeat;
+    }
+}
+
+/* --- ЛР7: поява першого екрана на @keyframes --- */
+/* Елемент виїжджає на 24px знизу і проявляється. Анімуються лише opacity і transform */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Чотири елементи з'являються по черзі з кроком 50 мс; вся поява — 0,45 с.
+   both: до старту елемент невидимий, після кінця лишається на місці */
+.hero-title    { animation: fade-up 0.3s ease-out both; }
+.hero-subtitle { animation: fade-up 0.3s ease-out 0.05s both; }
+.hero-buttons  { animation: fade-up 0.3s ease-out 0.1s both; }
+.hero-stats    { animation: fade-up 0.3s ease-out 0.15s both; }
+
+/* Контейнер на всю ширину і висоту hero: контент по центру, статистика внизу */
+.hero-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin-top: auto;
+    padding-top: 40px;
+}
+
+.hero-title {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+}
+
+.hero-subtitle {
+    font-size: 16px;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+    line-height: 1.6;
+    max-width: 600px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+/* --- СТАТИСТИКА (Нижній блок на головному екрані) --- */
+.hero-stats {
+    margin-top: auto;
+    margin-bottom: 50px;
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 30px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-white);
+}
+
+.stat-text {
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+/* --- СЕКЦІЯ ПОСЛУГ (Services) --- */
+.services {
+    padding: 100px 0; /* Відступи зверху і знизу для всієї секції */
+    background-color: var(--bg-dark); /* Продовжуємо темний фон */
+}
+
+/* Заголовок секції */
+.section-header {
+    margin-bottom: 60px; /* Відступ від заголовка до карток */
+}
+
+.section-subtitle {
+    font-size: 14px;
+    color: var(--text-gray);
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--text-white);
+    letter-spacing: 1px;
+}
+
+/* Ряди послуг (Flexbox з переносом: по 3 картки в ряд) */
+.services-grid {
+    display: flex;
+    flex-wrap: wrap; /* 6 карток переносяться у 2 ряди */
+    row-gap: 60px; /* Відступ між рядами */
+    column-gap: var(--gap-cards); /* Відступ між колонками */
+}
+
+/* Картка послуги */
+.service-card {
+    /* Ширина = третина рядка мінус два проміжки між картками */
+    flex: 0 0 calc((100% - 2 * var(--gap-cards)) / 3);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Контейнер для іконки */
+.service-icon {
+    margin-bottom: 24px;
+    width: 32px;  /* Розмір іконки */
+    height: 32px;
+    transition: transform var(--dur) ease-out;
+}
+
+/* ЛР7: іконка послуги піднімається і трохи збільшується при наведенні на картку */
+.service-card:hover .service-icon {
+    transform: translateY(-4px) scale(1.15); /* Кілька перетворень — в одному значенні */
+}
+
+.service-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Заголовок послуги */
+.service-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-white);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+/* Опис послуги */
+.service-desc {
+    font-size: 14px;
+    color: var(--text-gray);
+    line-height: 1.6; /* Міжрядковий інтервал для кращої читабельності */
+    max-width: 90%; /* Щоб текст не прилипав до наступної колонки */
+}
+/* --- СЕКЦІЯ ПЕРЕВАГ (Features) --- */
+.features {
+    /* Використовуємо ту саму змінну кольору, що й для кнопок */
+    background-color: var(--primary-color); 
+    padding: 80px 0;
+    color: var(--text-white);
+}
+
+.features-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Вирівнюємо колонки по центру по вертикалі */
+    gap: 60px;
+}
+
+/* Ліва колонка */
+.features-content {
+    flex: 1; /* Займає половину вільного простору */
+    max-width: 550px;
+}
+
+.features-title {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.features-desc {
+    font-size: 16px;
+    line-height: 1.8; /* Збільшений міжрядковий інтервал для читабельності */
+    color: rgba(255, 255, 255, 0.95); /* Ледь-ледь прозорий білий */
+}
+
+/* Права колонка зі списками */
+.features-list {
+    flex: 1;
+    display: flex;
+    gap: 40px; /* Відстань між двома колонками списку */
+}
+
+.check-list {
+    list-style: none; /* Прибираємо стандартні крапки */
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Відстань між пунктами списку */
+}
+
+.check-list li {
+    position: relative;
+    padding-left: 32px; /* Місце для галочки */
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Створюємо іконку галочки за допомогою CSS (щоб не треба було качати картинку) */
+.check-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    /* Це вбудована SVG-іконка білої галочки напряму в CSS */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+/* --- СЕКЦІЯ ПРАЙСУ (Pricing) --- */
+.pricing {
+    padding: 100px 0;
+    background-color: var(--bg-dark);
+}
+
+.pricing-header {
+    margin-bottom: 80px;
+}
+
+/* Декоративна лінія перед підзаголовком "ПРОЗОРІ ЦІНИ" */
+.section-subtitle.with-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-subtitle.with-line::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background-color: var(--primary-color);
+}
+
+/* Ряд із трьох пакетів: align-items: stretch (за замовчуванням) робить картки однакової висоти */
+.pricing-grid {
+    display: flex;
+    align-items: stretch;
+    gap: var(--gap-cards);
+}
+
+/* --- КОМПОНЕНТ .price-card (блок з цінами за БЕМ) --- */
+.price-card {
+    flex: 1; /* Усі три картки однакової ширини */
+    display: flex;
+    flex-direction: column;
+    position: relative; /* Для позиціонування плашки "найпопулярніший" */
+    padding: var(--sp-5) var(--sp-4);
+    background-color: var(--bg-option);
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius);
+    transition:
+        transform var(--dur) ease,
+        box-shadow var(--dur) ease,
+        border-color var(--dur) ease,
+        background-color var(--dur) ease;
+}
+
+/* Стан :hover — картка піднімається, темнішає і отримує золоту рамку */
+.price-card:hover {
+    background-color: var(--bg-card-hover);
+    border-color: rgba(214, 164, 85, 0.6);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+/* Модифікатор: виділений (популярний) пакет */
+.price-card--featured {
+    border-color: var(--primary-color);
+    box-shadow: inset 0 0 0 1px var(--primary-color); /* Рамка 2px без зміни розміру картки */
+}
+
+.price-card--featured:hover {
+    border-color: var(--primary-color);
+    box-shadow: inset 0 0 0 1px var(--primary-color), var(--shadow);
+}
+
+/* Плашка "найпопулярніший" — виступає над верхнім краєм картки */
+.price-card__badge {
+    position: absolute;
+    top: -14px;
+    left: var(--sp-4);
+    padding: 6px 14px;
+    background-color: var(--primary-color);
+    color: var(--text-dark);
+    border-radius: var(--r-pill);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: badge-glow 2.4s ease-in-out infinite;
+}
+
+/* Плашка м'яко "дихає" світінням, щоб привернути увагу */
+@keyframes badge-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(214, 164, 85, 0.5); }
+    50%      { box-shadow: 0 0 0 6px rgba(214, 164, 85, 0); }
+}
+
+.price-card__level {
+    font-size: 12px;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.price-card__name {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: var(--sp-1);
+}
+
+.price-card__desc {
+    font-size: 14px;
+    color: var(--text-gray);
+    margin-bottom: var(--sp-4);
+    min-height: 42px; /* Вирівнює картки, якщо текст займає різну кількість рядків */
+}
+
+/* Ціна — текстом, з валютою */
+.price-card__price {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-white);
+    margin-bottom: var(--sp-4);
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-1);
+}
+
+.price-card__currency {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.price-card--featured .price-card__price {
+    color: var(--primary-color);
+}
+
+/* Список послуг всередині пакета */
+.price-card__features {
+    list-style: none;
+    margin-bottom: var(--sp-5);
+}
+
+.price-card__features li {
+    font-size: 14px;
+    color: var(--text-gray);
+    margin-bottom: var(--sp-2);
+    position: relative;
+    padding-left: 20px;
+}
+
+/* Робимо тире перед пунктами списку через CSS */
+.price-card__features li::before {
+    content: '-';
+    position: absolute;
+    left: 0;
+    color: var(--text-gray);
+}
+
+/* Кнопку притискаємо до низу картки: усі кнопки стоять на одній лінії */
+.price-card > .btn {
+    margin-top: auto;
+}
+
+/* Дуже тонка рамка, як на макеті */
+.price-card .btn--outline {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.price-card .btn--outline:hover {
+    border-color: var(--text-white);
+}
+
+/* Примітка зірочкою знизу */
+.pricing-note {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-gray);
+}
+/* --- СЕКЦІЯ ВІДГУКІВ (Reviews) --- */
+.reviews {
+    padding: 100px 0;
+    background-color: var(--bg-dark);
+}
+
+.reviews-header {
+    margin-bottom: 80px;
+}
+
+/* Ряд із трьох відгуків */
+.reviews-grid {
+    display: flex;
+    gap: var(--gap-cards);
+}
+
+/* Картка відгуку */
+.review-card {
+    flex: 1; /* Однакова ширина карток */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Зірочки рейтингу (використовуємо звичайні текстові символи для простоти) */
+.stars {
+    color: var(--text-white);
+    font-size: 14px;
+    letter-spacing: 4px; /* Відстань між зірочками */
+    margin-bottom: 24px;
+}
+
+/* Текст відгуку */
+.review-text {
+    font-size: 14px;
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    flex-grow: 1; /* Дозволяє притиснути блок автора до низу, якщо тексти різної довжини */
+}
+
+/* Блок з інформацією про автора */
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Тонка лінія над автором */
+    padding-top: 24px;
+}
+
+/* Круглий аватар з ініціалами */
+.author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Контейнер для імені та авто */
+.author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.author-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.author-car {
+    font-size: 12px;
+    color: var(--text-gray);
+}
+/* --- СЕКЦІЯ КОНТАКТІВ (Contact) --- */
+.contact {
+    position: relative; /* Точка відліку для затемнення */
+    padding: 120px 0;   /* Висота секції — тільки через padding, без height */
+    background-color: var(--bg-dark);
+    background-image: url('../img/contact-hand-wash.webp');
+    background-size: cover;
+    background-position: 30% center; /* Людина й авто зліва — справа обрізається фон */
+    background-repeat: no-repeat;
+}
+
+/* Затемнення: ліва частина (фото) приглушена слабше, права (форма) — майже чорна */
+.contact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(8, 8, 8, 0.55) 0%,
+        rgba(8, 8, 8, 0.7) 40%,
+        rgba(8, 8, 8, 0.92) 60%,
+        rgba(8, 8, 8, 0.97) 100%
+    );
+}
+
+/* Вміст піднімаємо над затемненням */
+.contact > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.contact-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 80px;
+}
+
+/* Ліва колонка (Інфо) */
+.contact-info {
+    flex: 1;
+    max-width: 500px;
+}
+
+.contact-info .section-header {
+    margin-bottom: 60px;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-value {
+    font-size: 15px;
+    color: var(--text-white);
+    text-decoration: none;
+    line-height: 1.5;
+}
+
+a.contact-value:hover {
+    color: var(--primary-color);
+}
+
+/* Права колонка (Форма) */
+.contact-form-wrapper {
+    flex: 1;
+    max-width: 600px;
+}
+
+/* ЛР7: після переходу за посиланням "Записатись" форма коротко підсвічується золотою рамкою,
+   яка згасає — видно, куди саме перейшла людина */
+.contact:target .contact-form-wrapper {
+    outline: 2px solid transparent;
+    outline-offset: 20px; /* Рамка з відступом навколо форми */
+    animation: form-highlight 1.6s ease-out 0.4s both;
+}
+
+@keyframes form-highlight {
+    from { outline-color: var(--primary-color); }
+    to   { outline-color: transparent; }
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-row {
+    display: flex;
+    gap: 24px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Стилі для полів вводу */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 48px;                    /* Зручно влучити пальцем на телефоні */
+    background-color: var(--field-bg);   /* Дуже темний сірий колір фону */
+    border: 1px solid var(--field-border);
+    padding: 14px 16px;
+    color: var(--text-white);
+    font: inherit;                       /* Поля самі не успадковують шрифт сторінки */
+    font-size: 14px;
+    outline: none;                       /* Замінено власним фокусом нижче */
+    transition: background-color var(--dur) ease-out, border-color var(--dur) ease-out, box-shadow var(--dur) ease-out;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    background-color: rgba(255, 255, 255, 0.08); /* Трохи світлішає при кліку */
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Змінюємо колір стрілочки в select (для сумісності) */
+.form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 44px;
+    /* Власна стрілочка, бо appearance: none прибирає стандартну */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+}
+
+/* Інакше в деяких браузерах опції будуть білим текстом на білому фоні */
+.form-group select option {
+    background-color: var(--bg-option);
+    color: var(--text-white);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Власний помітний фокус замість стандартного outline */
+.form-group input:focus-visible,
+.form-group select:focus-visible,
+.form-group textarea:focus-visible {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(214, 164, 85, 0.25);
+}
+
+/* Помилка — лише після того, як людина взаємодіяла з полем (а не одразу на порожній формі) */
+.form-group input:user-invalid,
+.form-group select:user-invalid,
+.form-group textarea:user-invalid {
+    border-color: var(--error-color);
+    box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.2);
+}
+
+/* Іконка календаря в полі дати — світла на темному фоні */
+.form-group input[type="date"] {
+    color-scheme: dark;
+}
+
+/* Кнопка форми — звичайна .btn .btn--primary, стани беруться з базового класу */
+.form-submit {
+    margin-top: var(--sp-1);
+}
+
+/* --- ГРУПИ ПОЛІВ ФОРМИ (fieldset + legend) --- */
+.form-set {
+    border: 0;      /* Прибираємо стандартну рамку fieldset */
+    padding: 0;
+    margin: 0;
+    min-width: 0;   /* Інакше fieldset не стискається вужче за вміст */
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-legend {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.form-optional {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+/* Вкладена група радіокнопок */
+.form-radio-set {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.form-sublegend {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-gray);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.form-radio-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Варіант вибору: радіокнопка або галочка разом із підписом */
+.form-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 14px;
+    color: var(--text-white);
+    cursor: pointer;
+}
+
+.form-radio-list .form-choice {
+    padding: 0 18px;
+    border: 1px solid var(--field-border);
+    background-color: var(--field-bg);
+    transition: border-color var(--dur) ease-out;
+}
+
+/* Обраний варіант підсвічується рамкою (працює завдяки :has) */
+.form-radio-list .form-choice:has(input:checked) {
+    border-color: var(--primary-color);
+}
+
+.form-choice input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--primary-color); /* Перефарбовує радіокнопку й галочку в золотий */
+}
+
+.form-consent {
+    font-size: 13px;
+    color: var(--text-gray);
+}
+
+/* Пастку для ботів не бачить ні людина, ні читалка екрана */
+.form-botcheck {
+    display: none;
+}
+
+/* --- ТАБЛИЦЯ ЦІН (Price table) --- */
+/* Обгортка гортається сама, щоб таблиця не розпирала сторінку на телефоні */
+.table-wrap {
+    margin-top: 60px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line-light);
+}
+
+.price-table {
+    width: 100%;
+    min-width: 640px;          /* Вужче — вмикається гортання всередині .table-wrap */
+    border-collapse: collapse; /* Сусідні рамки комірок зливаються в одну лінію */
+    font-size: 14px;
+    text-align: center;
+}
+
+.price-table caption {
+    caption-side: bottom;      /* Підпис під таблицею */
+    padding: 16px;
+    font-size: 13px;
+    color: var(--text-gray);
+    text-align: left;
+}
+
+.price-table th,
+.price-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line-light);
+}
+
+.price-table thead th {
+    background-color: var(--bg-option);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Підпис-пояснення класу під назвою (седан, кросовер...) */
+.price-table thead th span {
+    display: block;
+    margin-top: 4px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+/* Об'єднана комірка "Клас автомобіля" — з золотою лінією знизу */
+.price-table th[colspan] {
+    color: var(--primary-color);
+    border-bottom-color: rgba(214, 164, 85, 0.4);
+}
+
+/* Заголовки рядків (назви пакетів) — ліворуч і закріплені при гортанні */
+.price-table th[scope="row"],
+.price-table thead tr:first-child th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    text-align: left;
+    background-color: var(--bg-option); /* Непрозорий фон — інші стовпці пропливають під ним */
+}
+
+.price-table tbody th[scope="row"] {
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+/* Рядок популярного пакета — зафарбовуємо фон і виділяємо ціни */
+.price-table tr.is-popular td {
+    background-color: rgba(214, 164, 85, 0.1);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.price-table tr.is-popular th {
+    color: var(--primary-color);
+}
+
+.price-table tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.price-table tfoot td {
+    text-align: left;
+    color: var(--text-gray);
+    font-size: 13px;
+}
+
+.price-table tfoot tr > * {
+    border-bottom: 0;
+}
+
+/* --- ФУТЕР (Footer) --- */
+.footer {
+    background-color: var(--bg-dark);
+    padding: 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* Тонка лінія розмежування */
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.copyright {
+    font-size: 12px;
+    color: var(--text-gray);
+}
+
+.social-links {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+}
+
+.social-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color var(--dur-fast) ease-out;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+/* --- БУРГЕР-МЕНЮ: базові стилі (ПК) --- */
+/* На ПК бургер і мобільні елементи меню не потрібні */
+.burger,
+.nav-label,
+.nav-cta,
+.nav-contacts {
+    display: none;
+}
+
+/* Анімація бургера в хрестик (верхня й нижня риски сходяться і повертаються) */
+@keyframes burger-top {
+    from { transform: translateY(0) rotate(0); }
+    to   { transform: translateY(8px) rotate(45deg); }
+}
+
+@keyframes burger-bottom {
+    from { transform: translateY(0) rotate(0); }
+    to   { transform: translateY(-8px) rotate(-45deg); }
+}
+
+/* --- АДАПТИВ (desktop-first) --- */
+/* Планшет: популярний пакет займає весь перший рядок, два інші діляться другим навпіл */
+@media (min-width: 601px) and (max-width: 1100px) {
+    .pricing-grid .price-card--featured {
+        order: -1;
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 1100px) {
+    :root {
+        --page-padding: 40px;
+    }
+
+    /* По 2 картки в ряд */
+    .services-grid,
+    .pricing-grid,
+    .reviews-grid {
+        flex-wrap: wrap;
+    }
+
+    .service-card,
+    .price-card,
+    .review-card {
+        flex: 0 0 calc((100% - var(--gap-cards)) / 2);
+    }
+
+    .pricing-grid {
+        row-gap: var(--sp-6); /* Місце для плашки "найпопулярніший" */
+    }
+
+    .features-container,
+    .contact-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .features-content,
+    .contact-info,
+    .contact-form-wrapper {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    /* Колонки одна під одною — затемнення розвертаємо вертикально */
+    .contact::before {
+        background: linear-gradient(
+            180deg,
+            rgba(8, 8, 8, 0.6) 0%,
+            rgba(8, 8, 8, 0.85) 40%,
+            rgba(8, 8, 8, 0.96) 100%
+        );
+    }
+}
+
+@media (max-width: 900px) {
+    html {
+        scroll-padding-top: 80px;
+    }
+
+    .header {
+        padding: 16px 0;
+    }
+
+    /* Кнопка з шапки переїжджає всередину меню */
+    .header-cta {
+        display: none;
+    }
+
+    /* Логотип і бургер лишаються поверх відкритої панелі */
+    .logo,
+    .burger {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Іконка: середня риска — span, верхня й нижня — його псевдоелементи */
+    .burger {
+        display: block;
+        width: 28px;
+        height: 24px;
+        cursor: pointer;
+    }
+
+    .burger span,
+    .burger span::before,
+    .burger span::after {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: var(--text-white);
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .burger span {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .burger span::before,
+    .burger span::after {
+        content: "";
+    }
+
+    .burger span::before {
+        top: -8px;
+    }
+
+    .burger span::after {
+        top: 8px;
+    }
+
+    /* Фокус з клавіатури видно на іконці */
+    .burger:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 6px;
+    }
+
+    /* Хрестик показується замість бургера, лише коли меню відкрите */
+    .burger-close {
+        display: none;
+    }
+
+    /* Меню — панель на весь екран під шапкою */
+    .nav {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 96px var(--page-padding) 32px;
+        background-color: var(--bg-dark);
+        overflow-y: auto;
+        visibility: hidden;           /* Закрите меню не отримує фокус */
+        transform: translateX(100%);  /* Ховаємо за правий край */
+        transition: transform 0.3s ease, visibility 0.3s ease;
+    }
+
+    /* В адресі #menu — панель виїжджає */
+    .nav:target {
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    /* Меню відкрите: ховаємо бургер, показуємо хрестик на тому ж місці */
+    .header:has(.nav:target) .burger {
+        display: none;
+    }
+
+    .header:has(.nav:target) .burger-close {
+        display: block;
+    }
+
+    /* Три риски перетворюються на хрестик: анімація стартує, щойно хрестик з'являється */
+    .burger-close span {
+        background-color: transparent;
+    }
+
+    .burger-close span::before {
+        animation: burger-top 0.3s ease forwards;
+    }
+
+    .burger-close span::after {
+        animation: burger-bottom 0.3s ease forwards;
+    }
+
+    /* Сторінка під відкритим меню не прокручується */
+    html:has(.nav:target) {
+        overflow: hidden;
+    }
+
+    .nav-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 11px;
+        color: var(--text-gray);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .nav-label::before {
+        content: "";
+        width: 32px;
+        height: 1px;
+        background-color: var(--primary-color);
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    /* Пункти меню — великі, з лінією та золотою стрілкою як у макеті */
+    .nav-link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line-light);
+        font-size: 24px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .nav-link::after {
+        content: "→";
+        color: var(--primary-color);
+        font-weight: 400;
+    }
+
+    .nav-cta {
+        display: block;
+        margin-top: 32px;
+    }
+
+    .nav-contacts {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin-top: auto;   /* Притискаємо контакти до низу панелі */
+        padding-top: 32px;
+        font-size: 13px;
+    }
+
+    .nav-contacts a {
+        color: var(--text-gray);
+        text-decoration: none;
+    }
+
+    .nav-contacts span {
+        color: var(--primary-color);
+    }
+
+    .hero {
+        padding-top: 90px;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .hero-stats {
+        flex-wrap: wrap;
+    }
+
+    .stat-item {
+        flex: 1 1 40%; /* 2×2 */
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --page-padding: 16px;
+        --gap-cards: 24px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .hero-subtitle br {
+        display: none;
+    }
+
+    /* Кнопки першого екрана — одна під одною на всю ширину */
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .services,
+    .pricing,
+    .reviews,
+    .contact {
+        padding: 70px 0;
+    }
+
+    .features {
+        padding: 60px 0;
+    }
+
+    /* На телефоні — удвічі менший файл фону */
+    .contact {
+        background-image: url('../img/contact-hand-wash-mobile.webp');
+    }
+
+    .section-title,
+    .features-title {
+        font-size: 30px;
+    }
+
+    .section-header,
+    .pricing-header,
+    .reviews-header {
+        margin-bottom: 40px;
+    }
+
+    /* Одна картка в ряд */
+    .service-card,
+    .price-card,
+    .review-card {
+        flex-basis: 100%;
+    }
+
+    .service-desc {
+        max-width: 100%;
+    }
+
+    /* Пакети на телефоні — окремі картки в рамці, як у мобільному макеті */
+    .pricing-grid {
+        row-gap: var(--gap-cards);
+    }
+
+    .pricing-grid {
+        padding-top: 14px; /* Місце для плашки над першою карткою */
+    }
+
+    .price-card {
+        padding: var(--sp-4) var(--sp-3);
+    }
+
+    /* Популярний пакет — першим, хоча в HTML він другий */
+    .price-card--featured {
+        order: -1;
+    }
+
+    .price-card__badge {
+        left: var(--sp-3);
+    }
+
+    .price-card__desc {
+        margin-bottom: var(--sp-3);
+        min-height: 0;
+    }
+
+    .price-card__price {
+        font-size: 36px;
+        margin-bottom: var(--sp-3);
+    }
+
+    .price-card__features {
+        margin-bottom: var(--sp-4);
+    }
+
+    .features-list,
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-radio-list .form-choice {
+        flex: 1 1 100%;
+    }
+
+    .table-wrap {
+        margin-top: 40px;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 12px 14px;
+    }
+
+    .features-list {
+        gap: 24px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+}
+
+/* --- ЛР7: ПОВАГА ДО НАЛАШТУВАННЯ "ЗМЕНШИТИ РУХ" --- */
+/* Стоїть останнім і має !important — перекриває будь-яку анімацію вище без переліку селекторів.
+   Меню, стани кнопок і поява екрана працюють, лише миттєво */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Підйом при наведенні — теж рух, тому прибираємо */
+    .btn:hover,
+    .price-card:hover,
+    .service-card:hover .service-icon {
+        transform: none;
+    }
+}

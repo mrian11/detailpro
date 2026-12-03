@@ -1,0 +1,9 @@
+# Системні файли ОС
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Налаштування редакторів і середовищ
+.vscode/
+.idea/
+.claude/

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DETAILPRO</title>
+    <meta name="description" content="Професійна мийка та детейлінг автомобілів у Києві">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+    <div class="container header-container">
+        <a class="logo" href="#top">DETAILPRO</a>
+
+        <!-- Меню відкрите, коли його id стоїть в адресі (#menu) — псевдоклас :target.
+             Клік по будь-якому пункту змінює якір на #pricing тощо, тож меню закривається саме -->
+        <nav class="nav" id="menu" aria-label="Головне меню">
+            <span class="nav-label">меню</span>
+            <ul class="nav-list">
+                <li><a class="nav-link" href="#services">Послуги</a></li>
+                <li><a class="nav-link" href="#pricing">Ціни</a></li>
+                <li><a class="nav-link" href="#reviews">Відгуки</a></li>
+                <li><a class="nav-link" href="#contact">Контакти</a></li>
+            </ul>
+            <!-- Кнопка і контакти всередині панелі — видно лише в мобільному меню -->
+            <a class="btn btn--primary btn--block nav-cta" href="#contact">Записатись</a>
+            <div class="nav-contacts">
+                <a href="tel:+380991234567">+38 (099) 123-45-67</a>
+                <a href="#">Instagram <span>@detailpro.ua</span></a>
+            </div>
+        </nav>
+
+        <a class="btn btn--outline btn--small header-cta" href="#contact">Записатись</a>
+
+        <!-- Бургер — посилання на #menu: відкриває меню без жодного скрипта -->
+        <a class="burger" href="#menu" aria-label="Відкрити меню">
+            <span></span>
+        </a>
+        <!-- Хрестик — посилання на неіснуючий якір: :target зникає, меню закривається, сторінка не стрибає -->
+        <a class="burger burger-close" href="#close" aria-label="Закрити меню">
+            <span></span>
+        </a>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="top">
+        <!-- Фонове відео: короткий фрагмент без звуку, постер показується до завантаження -->
+        <video
+            class="hero-video"
+            src="video/hero-car-wash.mp4"
+            poster="img/hero-video-poster.webp"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+        ></video>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">ВАШ АВТОМОБІЛЬ<br>ЗАСЛУГОВУЄ<br>НАЙКРАЩОГО</h1>
+                <p class="hero-subtitle">Професійна мийка та детейлінг з використанням преміум <br>матеріалів. Ми доводимо кожен автомобіль до досконалості.</p>
+                <div class="hero-buttons">
+                    <a href="#pricing" class="btn btn--primary">ОБРАТИ ПАКЕТ</a>
+                    <a href="#services" class="btn btn--outline">НАШІ ПОСЛУГИ</a>
+                </div>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">1200+</span>
+                    <span class="stat-text">Задоволених клієнтів</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">8 років</span>
+                    <span class="stat-text">Досвід роботи</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-text">Гарантія якості</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3 год</span>
+                    <span class="stat-text">Середній час роботи</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">що ми робимо</span>
+                <h2 class="section-title">НАШІ ПОСЛУГИ</h2>
+            </div>
+            
+            <div class="services-grid">
+                
+                <!-- Послуга 1 -->
+                <article class="service-card">
+                    <div class="service-icon">
+                        <img src="img/icon-exterior.svg" alt="" width="32" height="32" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="service-title">ДЕТЕЙЛІНГ ЕКСТЕР'ЄРУ</h3>
+                    <p class="service-desc">Ручне полірування, корекція лакофарбового покриття, нанесення керамічного захисту. Ваш автомобіль засяє як щойно з салону.</p>
+                </article>
+
+                <!-- Послуга 2 -->
+                <article class="service-card">
+                    <div class="service-icon">
+                        <img src="img/icon-interior.svg" alt="" width="32" height="32" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="service-title">ХІМЧИСТКА САЛОНУ</h3>
+                    <p class="service-desc">Глибоке очищення сидінь, килимів, пластику та стелі. Знищення запахів, видалення плям будь-якої складності.</p>
+                </article>
+
+                <!-- Послуга 3 -->
+                <article class="service-card">
+                    <div class="service-icon">
+                        <img src="img/icon-ppf.svg" alt="" width="32" height="32" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="service-title">ЗАХИСНА ПЛІВКА PPF</h3>
+                    <p class="service-desc">Поліуретанова захисна плівка на найбільш вразливі частини кузова. Невидимий бар'єр від каменів та подряпин.</p>
+                </article>
+
+                <!-- Послуга 4 -->
+                <article class="service-card">
+                    <div class="service-icon">
+                        <img src="img/icon-ceramic.svg" alt="" width="32" height="32" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="service-title">КЕРАМІЧНЕ ПОКРИТТЯ</h3>
+                    <p class="service-desc">Нанокерамічний захист кузова строком до 5 років. Відштовхує бруд, воду та УФ-випромінювання.</p>
+                </article>
+
+                <!-- Послуга 5 -->
+                <article class="service-card">
+                    <div class="service-icon">
+                        <img src="img/icon-ozone.svg" alt="" width="32" height="32" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="service-title">ОЗОНУВАННЯ</h3>
+                    <p class="service-desc">Знищення бактерій, вірусів та неприємних запахів. Ефективне озонування без хімії.</p>
+                </article>
+
+                <!-- Послуга 6 -->
+                <article class="service-card">
+                    <div class="service-icon">
+                        <img src="img/icon-headlights.svg" alt="" width="32" height="32" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="service-title">ПОЛІРОВКА ФАР</h3>
+                    <p class="service-desc">Відновлення прозорості пожовклих та помутнілих фар. Результат тримається до 2 років.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+    <section class="features">
+        <div class="container features-container">
+            
+            <!-- Ліва частина з текстом -->
+            <div class="features-content">
+                <h2 class="features-title">ЧОМУ ОБИРАЮТЬ НАС?</h2>
+                <p class="features-desc">
+                    За 8 років ми відпрацювали більше 1200 автомобілів — від серійних седанів до суперкарів. Кожна машина отримує індивідуальний підхід. Використовуємо тільки сертифіковані матеріали провідних брендів: Gyeon, Koch Chemie, Meguiar's.
+                </p>
+            </div>
+
+            <!-- Права частина зі списком -->
+            <div class="features-list">
+                <ul class="check-list">
+                    <li>Гарантія на всі роботи</li>
+                    <li>Тільки сертифіковані матеріали</li>
+                    <li>Безкоштовна консультація</li>
+                </ul>
+                <ul class="check-list">
+                    <li>Фотофіксація до та після</li>
+                    <li>Досвідчені майстри</li>
+                    <li>Зручне розташування</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header pricing-header">
+                <span class="section-subtitle with-line">ПРОЗОРІ ЦІНИ</span>
+                <h2 class="section-title">ПАКЕТИ ПОСЛУГ</h2>
+            </div>
+            
+            <div class="pricing-grid">
+                
+                <!-- Пакет 1: Базовий -->
+                <article class="price-card">
+                    <span class="price-card__level">СТАНДАРТ</span>
+                    <h3 class="price-card__name">Базовий</h3>
+                    <p class="price-card__desc">Ідеально для регулярного догляду</p>
+                    <p class="price-card__price">1 800 <span class="price-card__currency">грн</span></p>
+                    <ul class="price-card__features">
+                        <li>Ручна мийка кузова</li>
+                        <li>Чистка дисків та арок</li>
+                        <li>Очищення скла</li>
+                        <li>Обробка пластику</li>
+                        <li>Пилосос салону</li>
+                    </ul>
+                    <a href="#contact" class="btn btn--outline btn--block">ЗАПИСАТИСЬ</a>
+                </article>
+
+                <!-- Пакет 2: Преміум -->
+                <article class="price-card price-card--featured">
+                    <span class="price-card__badge">найпопулярніший</span>
+                    <span class="price-card__level">ПРЕМІУМ</span>
+                    <h3 class="price-card__name">Преміум</h3>
+                    <p class="price-card__desc">Комплексний догляд всередині та зовні</p>
+                    <p class="price-card__price">4 500 <span class="price-card__currency">грн</span></p>
+                    <ul class="price-card__features">
+                        <li>Все з базового пакету</li>
+                        <li>Хімчистка сидінь та килимків</li>
+                        <li>Полірування кузова (1 ступінь)</li>
+                        <li>Нанесення захисного воску</li>
+                        <li>Озонування салону</li>
+                        <li>Обробка шкіри</li>
+                    </ul>
+                    <a href="#contact" class="btn btn--primary btn--block">ЗАПИСАТИСЬ</a>
+                </article>
+
+                <!-- Пакет 3: Детейлінг -->
+                <article class="price-card">
+                    <span class="price-card__level">МАКСИМУМ</span>
+                    <h3 class="price-card__name">Детейлінг</h3>
+                    <p class="price-card__desc">Повне відновлення та захист</p>
+                    <p class="price-card__price">12 000 <span class="price-card__currency">грн</span></p>
+                    <ul class="price-card__features">
+                        <li>Все з преміум пакету</li>
+                        <li>Корекційне полірування (3 ступені)</li>
+                        <li>Керамічне покриття</li>
+                        <li>Детейлінг двигуна</li>
+                        <li>Захист гумових елементів</li>
+                        <li>Фото звіт з роботи</li>
+                    </ul>
+                    <a href="#contact" class="btn btn--outline btn--block">ЗАПИСАТИСЬ</a>
+                </article>
+
+            </div>
+
+            <!-- Ціна залежить від двох величин — пакета і класу авто, тому це справжні табличні дані -->
+            <div class="table-wrap">
+                <table class="price-table">
+                    <caption>Ціни за класом автомобіля, грн</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" rowspan="2">Пакет</th>
+                            <th scope="colgroup" colspan="3">Клас автомобіля</th>
+                            <th scope="col" rowspan="2">Час роботи</th>
+                        </tr>
+                        <tr>
+                            <th scope="col">Малий <span>седан, хетчбек</span></th>
+                            <th scope="col">Середній <span>кросовер, універсал</span></th>
+                            <th scope="col">Великий <span>позашляховик, мінівен</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Базовий</th>
+                            <td>1 500</td>
+                            <td>1 800</td>
+                            <td>2 200</td>
+                            <td>1,5 год</td>
+                        </tr>
+                        <tr class="is-popular">
+                            <th scope="row">Преміум</th>
+                            <td>3 800</td>
+                            <td>4 500</td>
+                            <td>5 400</td>
+                            <td>4 год</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Детейлінг</th>
+                            <td>10 000</td>
+                            <td>12 000</td>
+                            <td>14 500</td>
+                            <td>2 дні</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row">Озонування</th>
+                            <td colspan="4">+600 грн до будь-якого пакета, незалежно від класу авто</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <p class="pricing-note">* На картках вказано ціни для середнього класу. Точна вартість уточнюється після огляду.</p>
+        </div>
+    </section>
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header reviews-header">
+                <span class="section-subtitle with-line">ДУМКИ КЛІЄНТІВ</span>
+                <h2 class="section-title">ВІДГУКИ</h2>
+            </div>
+            
+            <div class="reviews-grid">
+                
+                <!-- Відгук 1 -->
+                <article class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Здав BMW після зими — думав стан жахливий. Повернули машину як нову. Кераміка блищить, салон пахне свіжістю. Дуже задоволений роботою майстрів."</p>
+                    <div class="review-author">
+                        <div class="author-avatar">ОМ</div>
+                        <div class="author-info">
+                            <h4 class="author-name">Олексій Мартиненко</h4>
+                            <span class="author-car">BMW M5 Competition</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Відгук 2 -->
+                <article class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Робила хімчистку салону. Результат перевершив очікування — виводили плями від кави, які там були роками. Ввічливий персонал, чітко дотримались термінів."</p>
+                    <div class="review-author">
+                        <div class="author-avatar">ДК</div>
+                        <div class="author-info">
+                            <h4 class="author-name">Дарія Ковальчук</h4>
+                            <span class="author-car">Mercedes GLE 450</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Відгук 3 -->
+                <article class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Нанесли PPF на весь перед. Якість плівки та укладання — відмінна. Видно що хлопці знають свою справу. Рекомендую всім хто цінує свій автомобіль."</p>
+                    <div class="review-author">
+                        <div class="author-avatar">ІП</div>
+                        <div class="author-info">
+                            <h4 class="author-name">Ігор Процюк</h4>
+                            <span class="author-car">Porsche Cayenne</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+    <section class="contact" id="contact">
+        <div class="container contact-container">
+            
+            <!-- Ліва частина: Інформація -->
+            <div class="contact-info">
+                <div class="section-header">
+                    <span class="section-subtitle with-line">ЗВ'ЯЗАТИСЬ</span>
+                    <h2 class="section-title">ЗАПИСАТИСЬ НА<br>СЕРВІС</h2>
+                </div>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="contact-label">ТЕЛЕФОН</span>
+                        <a href="tel:+380991234567" class="contact-value">+38 (099) 123-45-67</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">INSTAGRAM</span>
+                        <a href="#" class="contact-value">@detailpro.ua</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">АДРЕСА</span>
+                        <span class="contact-value">м. Київ, вул. Авіаконструктора Антонова, 5</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">ГРАФІК</span>
+                        <span class="contact-value">Пн-Сб: 8:00-20:00 Нд: 9:00-18:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Права частина: Форма -->
+            <div class="contact-form-wrapper">
+                <!-- Форма передає дані сервісу-приймачу Web3Forms, а він пересилає їх на пошту студії -->
+                <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                    <!-- Службові приховані поля: ключ доступу (видає web3forms.com на пошту власника) і тема листа -->
+                    <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+                    <input type="hidden" name="subject" value="Нова заявка на сервіс — DetailPro">
+                    <!-- Пастка для ботів: людина її не бачить, бот ставить галочку і себе видає -->
+                    <input type="checkbox" name="botcheck" class="form-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                    <fieldset class="form-set">
+                        <legend class="form-legend">Ваші контакти</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">ІМ'Я</label>
+                                <input type="text" id="name" name="name" autocomplete="name" placeholder="Олексій" minlength="2" maxlength="40" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">ТЕЛЕФОН</label>
+                                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+380991234567"
+                                       pattern="(\+38)?0[0-9]{9}" title="Номер у форматі +380991234567 або 0991234567" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">ПОШТА <span class="form-optional">(необов'язково)</span></label>
+                            <input type="email" id="email" name="email" autocomplete="email" placeholder="oleksii@gmail.com">
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-set">
+                        <legend class="form-legend">Деталі запису</legend>
+                        <div class="form-group">
+                            <label for="car">МАРКА ТА МОДЕЛЬ АВТО</label>
+                            <input type="text" id="car" name="car" placeholder="BMW M5, 2022" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="service">ПАКЕТ ПОСЛУГ</label>
+                                <select id="service" name="service" required>
+                                    <option value="" disabled selected>Оберіть пакет</option>
+                                    <option value="Базовий">Базовий — від 1 500 грн</option>
+                                    <option value="Преміум">Преміум — від 3 800 грн</option>
+                                    <option value="Детейлінг">Детейлінг — від 10 000 грн</option>
+                                    <option value="Консультація">Потрібна консультація</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="date">БАЖАНА ДАТА</label>
+                                <input type="date" id="date" name="date" required>
+                            </div>
+                        </div>
+
+                        <!-- Вкладена група радіокнопок: однаковий name — можна обрати лише один варіант -->
+                        <fieldset class="form-radio-set">
+                            <legend class="form-sublegend">ЯК З ВАМИ ЗВ'ЯЗАТИСЬ</legend>
+                            <div class="form-radio-list">
+                                <label class="form-choice" for="contact-call">
+                                    <input type="radio" id="contact-call" name="contact-method" value="Дзвінок" checked> Дзвінок
+                                </label>
+                                <label class="form-choice" for="contact-telegram">
+                                    <input type="radio" id="contact-telegram" name="contact-method" value="Telegram"> Telegram
+                                </label>
+                                <label class="form-choice" for="contact-viber">
+                                    <input type="radio" id="contact-viber" name="contact-method" value="Viber"> Viber
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <div class="form-group">
+                            <label for="comment">КОМЕНТАР</label>
+                            <textarea id="comment" name="comment" rows="4" maxlength="500" placeholder="Опишіть стан автомобіля або ваші побажання..."></textarea>
+                        </div>
+                    </fieldset>
+
+                    <label class="form-choice form-consent" for="consent">
+                        <input type="checkbox" id="consent" name="consent" value="Так" required>
+                        Погоджуюсь на обробку персональних даних
+                    </label>
+
+                    <button type="submit" class="btn btn--primary btn--block form-submit">ЗАПИСАТИСЬ НА СЕРВІС</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+    <!-- Футер (Підвал сайту) -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <a href="#top" class="logo">DETAILPRO</a>
+            <p class="copyright">© 2026 DetailPro. Усі права захищені. Преміум автодетейлінг у Києві.</p>
+            <ul class="social-links">
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">TikTok</a></li>
+                <li><a href="#">Telegram</a></li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+</html>
